@@ -1,0 +1,120 @@
+{
+  "id": "hunyuan3d-2mv",
+  "name": "MultiView 3D",
+  "source": "https://github.com/TooDamnLazy/modly-multiview-3d",
+  "description": "Turn multi-angle character sheets into 3D models with no blind spots. Uses Hunyuan3D-2mv.",
+  "version": "1.0.0",
+  "author": "TooDamnLazy",
+  "generator_class": "Hunyuan3D2MVGenerator",
+  "tags": ["image-to-3d", "multi-view", "high-quality", "shape-only"],
+  "nodes": [
+    {
+      "id": "generate",
+      "name": "MultiView 3D",
+      "input": "image",
+      "output": "mesh",
+      "hf_repo": "tencent/Hunyuan3D-2mv",
+      "download_check": "hunyuan3d-dit-v2-mv/config.yaml",
+      "params_schema": [
+        {
+          "id": "back_image_path",
+          "label": "Back View",
+          "type": "string",
+          "picker_intent": "image",
+          "default": "",
+          "tooltip": "Select the back view image (optional)."
+        },
+        {
+          "id": "left_image_path",
+          "label": "Left View",
+          "type": "string",
+          "picker_intent": "image",
+          "default": "",
+          "tooltip": "Select the left side view image (optional)."
+        },
+        {
+          "id": "right_image_path",
+          "label": "Right View",
+          "type": "string",
+          "picker_intent": "image",
+          "default": "",
+          "tooltip": "Select the right side view image (optional)."
+        },
+        {
+          "id": "variant",
+          "label": "Model Variant",
+          "type": "select",
+          "default": "standard",
+          "options": [
+            { "value": "standard", "label": "Standard (30 steps, cleanest)" },
+            { "value": "turbo", "label": "Turbo (5 steps, fastest)" }
+          ],
+          "tooltip": "Standard gives the cleanest geometry; Turbo is distilled for ~5-step fast previews."
+        },
+        {
+          "id": "num_inference_steps",
+          "label": "Inference Steps",
+          "type": "int",
+          "default": 30,
+          "min": 1,
+          "max": 50,
+          "tooltip": "Diffusion steps (use ~30 for Standard, ~5 for Turbo)."
+        },
+        {
+          "id": "guidance_scale",
+          "label": "CFG Scale",
+          "type": "float",
+          "default": 5.0,
+          "min": 0.0,
+          "max": 15.0,
+          "step": 0.5,
+          "tooltip": "Classifier-free guidance strength."
+        },
+        {
+          "id": "octree_resolution",
+          "label": "Octree Resolution",
+          "type": "int",
+          "default": 320,
+          "min": 128,
+          "max": 512,
+          "tooltip": "Marching cubes resolution. 320 is safe for 11 GB VRAM; try 384 if VRAM allows."
+        },
+        {
+          "id": "num_chunks",
+          "label": "Chunk Size",
+          "type": "int",
+          "default": 8000,
+          "min": 1000,
+          "max": 32000,
+          "tooltip": "SDF query batch size. Lower uses less VRAM."
+        },
+        {
+          "id": "padding_ratio",
+          "label": "Foreground Ratio",
+          "type": "float",
+          "default": 0.85,
+          "min": 0.5,
+          "max": 0.98,
+          "step": 0.05,
+          "tooltip": "How much of the square canvas the subject fills after background removal."
+        },
+        {
+          "id": "remove_bg",
+          "label": "Auto Remove Background",
+          "type": "bool",
+          "default": true,
+          "tooltip": "Strip opaque backgrounds automatically using rembg."
+        },
+        {
+          "id": "seed",
+          "label": "Seed",
+          "type": "int",
+          "default": 42,
+          "min": -1,
+          "max": 2147483647,
+          "tooltip": "Seed for reproducibility (-1 for random)."
+        }
+      ]
+    }
+  ]
+}
